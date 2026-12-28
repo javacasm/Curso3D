@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -128,7 +128,7 @@ def md_a_html(texto, base_dir):
     def cierra_lista():
         nonlocal en_lista
         if en_lista:
-            out.append("</ul>"); en_lista = False
+            out.append(f"</{en_lista}>"); en_lista = False
     while i < len(lineas):
         l = lineas[i]
         if l.strip().startswith("```"):
@@ -151,10 +151,11 @@ def md_a_html(texto, base_dir):
                 out.append("<tr>" + "".join(f"<{tag}>{inline(c, base_dir)}</{tag}>" for c in fila) + "</tr>")
             out.append("</table></div>")
             continue
-        m = re.match(r"^(\s*)[-*+]\s+(.*)", l)
+        m = re.match(r"^(\s*)(?:[-*+]|\d+\.)\s+(.*)", l)
         if m:
             if not en_lista:
-                out.append("<ul>"); en_lista = True
+                out.append("<ol>" if re.match(r"^\s*\d+\.", l) else "<ul>")
+                en_lista = out[-1][1:3]
             item = m.group(2)
             while i + 1 < len(lineas) and re.match(r"^\s{2,}\S", lineas[i+1]) \
                     and not re.match(r"^\s*[-*+]\s", lineas[i+1]):
@@ -174,7 +175,7 @@ def md_a_html(texto, base_dir):
         if l.strip():
             p = l.strip()
             while i + 1 < len(lineas) and lineas[i+1].strip() and \
-                    not re.match(r"^(#{1,6}\s|[-*+]\s|\||>|```)", lineas[i+1].strip()):
+                    not re.match(r"^(#{1,6}\s|[-*+]\s|\d+\.\s|\||>|```)", lineas[i+1].strip()):
                 i += 1; p += " " + lineas[i].strip()
             out.append(f"<p>{inline(p, base_dir)}</p>")
         i += 1
