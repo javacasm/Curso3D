@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="sans-serif">
+<rect width="800" height="520" fill="#fdfdf8"/>
+<text x="400" y="36" text-anchor="middle" font-size="24" font-weight="bold" fill="#0e3a45">Cómo funciona una impresora de resina (MSLA)</text>
+<!-- columna Z -->
+<rect x="150" y="70" width="18" height="330" fill="#9db8bf"/>
+<rect x="120" y="70" width="80" height="26" rx="4" fill="#0e3a45"/>
+<text x="105" y="88" text-anchor="end" font-size="15" fill="#333">Brazo Z</text>
+<!-- plataforma -->
+<rect x="200" y="150" width="320" height="18" fill="#5b7d86"/>
+<rect x="330" y="96" width="60" height="54" fill="#5b7d86"/>
+<text x="545" y="165" font-size="15" fill="#333">Plataforma (boca abajo)</text>
+<!-- pieza colgando -->
+<path d="M300 168 L420 168 L405 250 L360 285 L315 250 Z" fill="#e8833a"/>
+<text x="545" y="230" font-size="15" fill="#333">Pieza creciendo colgando</text>
+<line x1="425" y1="225" x2="538" y2="225" stroke="#999"/>
+<!-- cubeta -->
+<path d="M230 300 L490 300 L490 390 L230 390 Z" fill="#bfe3ea" fill-opacity="0.75" stroke="#0e3a45" stroke-width="3"/>
+<text x="545" y="330" font-size="15" fill="#333">Cubeta con resina líquida</text>
+<line x1="492" y1="325" x2="538" y2="325" stroke="#999"/>
+<rect x="230" y="384" width="260" height="7" fill="#2a9d8f"/>
+<text x="545" y="392" font-size="15" fill="#333">Película FEP (fondo transparente)</text>
+<!-- pantalla -->
+<rect x="230" y="398" width="260" height="16" fill="#264653"/>
+<text x="545" y="412" font-size="15" fill="#333">Pantalla LCD (silueta de la capa)</text>
+<!-- luz UV -->
+<g stroke="#7b2d8b" stroke-width="4">
+<line x1="300" y1="470" x2="315" y2="420"/><line x1="360" y1="470" x2="360" y2="420"/><line x1="420" y1="470" x2="405" y2="420"/>
+</g>
+<g fill="#7b2d8b"><path d="M315 412 l-7 14 h14 Z"/><path d="M360 412 l-7 14 h14 Z"/><path d="M405 412 l-7 14 h14 Z"/></g>
+<text x="360" y="500" text-anchor="middle" font-size="16" fill="#7b2d8b">Luz ultravioleta 405 nm: endurece la resina capa a capa</text>
+<!-- flecha subida -->
+<line x1="730" y1="300" x2="730" y2="180" stroke="#e8833a" stroke-width="5"/>
+<path d="M730 168 l-10 20 h20 Z" fill="#e8833a"/>
+<text x="655" y="320" font-size="15" fill="#333">La plataforma</text>
+<text x="655" y="340" font-size="15" fill="#333">sube en cada capa</text>
+</svg>

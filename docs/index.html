@@ -56,7 +56,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.5.3</span>
+<span class="version">v0.5.4</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
@@ -3904,6 +3904,7 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <h3>Cómo funciona</h3>
 <p>La impresora tiene una cubeta con el fondo transparente —una película de <strong>FEP</strong>— llena de resina líquida fotosensible. Debajo hay una pantalla LCD monocroma y una fuente de luz ultravioleta de 405 nm. En cada capa, la pantalla muestra la silueta de esa capa y deja pasar la luz solo por ahí: la resina tocada por la luz se endurece en segundos y queda pegada a la plataforma, que cuelga boca abajo. La plataforma sube un poco, la resina vuelve a cubrir el fondo, y se expone la capa siguiente. La pieza crece colgando, al revés que en filamento.</p>
 <p>En las impresoras SLA «de verdad» un láser dibuja la capa; en las MSLA domésticas, como la nuestra, la pantalla la expone entera de golpe. Esa es la clave de su velocidad: da igual que la capa sea un punto o llene la plataforma, tarda lo mismo.</p>
+<p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/resina-como-funciona.svg" alt="Esquema de una impresora de resina MSLA: plataforma boca abajo, pieza colgando, cubeta con FEP, pantalla LCD y luz UV" loading="lazy"></p>
 <h3>Resina frente a filamento</h3>
 <div class="tabla"><table>
 <tr><th></th><th>Filamento (FDM)</th><th>Resina (MSLA)</th></tr>
@@ -3925,6 +3926,7 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <h3>Velocidad y calidad, con números</h3>
 <p>Una capa de resina de 0,05 mm tarda unos 2–3 s de exposición más la subida y bajada de la plataforma: en la práctica, <strong>20–40 mm de altura por hora</strong>. Una figura de 10 cm sale en unas 3 horas, sean una o diez figuras en la plataforma. En filamento, esa misma figura puede tardar similar, pero diez figuras tardan diez veces más.</p>
 <p>La calidad se nota en tres cosas: el detalle (píxel de 0,04 mm frente a línea de 0,4 mm), la superficie (sin líneas de capa visibles a 0,05 mm) y la isotropía (la pieza es maciza y homogénea, no capas pegadas con relleno). A cambio, la resina estándar es frágil y amarillea con el sol si no se pinta o barniza.</p>
+<p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/resina-vs-filamento.svg" alt="Detalle comparado: capas de 0,20 mm en filamento frente a 0,05 mm en resina" loading="lazy"></p>
 <h3>Tipos de resina</h3>
 <p>Todas las de este capítulo curan a 405 nm, el estándar doméstico:</p>
 <ul>
@@ -3960,6 +3962,7 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <li><strong>Acabado</strong>: lijar marcas de soporte, imprimar y pintar.
 </li></ol>
 <p>Los soportes en resina no sostienen «en el aire» como en filamento: sujetan la pieza contra la fuerza de despegue del FEP en cada capa. Por eso la orientación inclinada y los soportes bien repartidos importan tanto; una cara plana grande paralela a la plataforma es la receta del fallo.</p>
+<p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/resina-flujo.svg" alt="Flujo de trabajo con resina en seis pasos: laminar, imprimir, despegar, lavar, curar y acabar" loading="lazy"></p>
 <h3>Seguridad: no es opcional</h3>
 <p>La resina líquida es irritante y sensibilizante: el contacto repetido con la piel puede crear alergia permanente. Normas mínimas:</p>
 <ul>
@@ -5496,7 +5499,7 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.5.3 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.4 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let avisoInstalar = null;

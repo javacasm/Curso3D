@@ -28,6 +28,8 @@ MSLA domésticas, como la nuestra, la pantalla la expone entera de
 golpe. Esa es la clave de su velocidad: da igual que la capa sea un
 punto o llene la plataforma, tarda lo mismo.
 
+![Esquema de una impresora de resina MSLA: plataforma boca abajo, pieza colgando, cubeta con FEP, pantalla LCD y luz UV](./images/resina-como-funciona.svg)
+
 ## Resina frente a filamento
 
 | | Filamento (FDM) | Resina (MSLA) |
@@ -66,6 +68,8 @@ línea de 0,4 mm), la superficie (sin líneas de capa visibles a 0,05 mm)
 y la isotropía (la pieza es maciza y homogénea, no capas pegadas con
 relleno). A cambio, la resina estándar es frágil y amarillea con el
 sol si no se pinta o barniza.
+
+![Detalle comparado: capas de 0,20 mm en filamento frente a 0,05 mm en resina](./images/resina-vs-filamento.svg)
 
 ## Tipos de resina
 
@@ -109,6 +113,8 @@ sujetan la pieza contra la fuerza de despegue del FEP en cada capa.
 Por eso la orientación inclinada y los soportes bien repartidos
 importan tanto; una cara plana grande paralela a la plataforma es la
 receta del fallo.
+
+![Flujo de trabajo con resina en seis pasos: laminar, imprimir, despegar, lavar, curar y acabar](./images/resina-flujo.svg)
 
 ## Seguridad: no es opcional
 

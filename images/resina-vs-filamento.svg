@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="sans-serif">
+<rect width="800" height="430" fill="#fdfdf8"/>
+<text x="400" y="36" text-anchor="middle" font-size="24" font-weight="bold" fill="#0e3a45">Detalle: filamento frente a resina</text>
+<text x="200" y="80" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Filamento (FDM)</text>
+<text x="600" y="80" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Resina (MSLA)</text>
+<!-- capas filamento gruesas -->
+<g fill="#e8833a" stroke="#b3541e">
+<rect x="110" y="300" width="180" height="26"/><rect x="118" y="272" width="164" height="26"/><rect x="126" y="244" width="148" height="26"/><rect x="134" y="216" width="132" height="26"/><rect x="142" y="188" width="116" height="26"/><rect x="150" y="160" width="100" height="26"/><rect x="158" y="132" width="84" height="26"/><rect x="166" y="104" width="68" height="26"/>
+</g>
+<!-- capas resina finas -->
+<g fill="#2a9d8f">
+<script type="text/ecmascript"><![CDATA[]]></script>
+</g>
+<g fill="#2a9d8f" stroke="#1d6f64" stroke-width="0.5">
+<rect x="510" y="319" width="180" height="7"/><rect x="512" y="311" width="176" height="7"/><rect x="514" y="303" width="172" height="7"/><rect x="516" y="295" width="168" height="7"/><rect x="518" y="287" width="164" height="7"/><rect x="520" y="279" width="160" height="7"/><rect x="522" y="271" width="156" height="7"/><rect x="524" y="263" width="152" height="7"/><rect x="526" y="255" width="148" height="7"/><rect x="528" y="247" width="144" height="7"/><rect x="530" y="239" width="140" height="7"/><rect x="532" y="231" width="136" height="7"/><rect x="534" y="223" width="132" height="7"/><rect x="536" y="215" width="128" height="7"/><rect x="538" y="207" width="124" height="7"/><rect x="540" y="199" width="120" height="7"/><rect x="542" y="191" width="116" height="7"/><rect x="544" y="183" width="112" height="7"/><rect x="546" y="175" width="108" height="7"/><rect x="548" y="167" width="104" height="7"/><rect x="550" y="159" width="100" height="7"/><rect x="552" y="151" width="96" height="7"/><rect x="554" y="143" width="92" height="7"/><rect x="556" y="135" width="88" height="7"/><rect x="558" y="127" width="84" height="7"/><rect x="560" y="119" width="80" height="7"/><rect x="562" y="111" width="76" height="7"/><rect x="564" y="103" width="72" height="7"/>
+</g>
+<text x="200" y="360" text-anchor="middle" font-size="15" fill="#333">Capa 0,20 mm · línea 0,4 mm</text>
+<text x="200" y="382" text-anchor="middle" font-size="15" fill="#333">líneas de capa visibles</text>
+<text x="600" y="360" text-anchor="middle" font-size="15" fill="#333">Capa 0,05 mm · píxel 0,04 mm</text>
+<text x="600" y="382" text-anchor="middle" font-size="15" fill="#333">superficie casi lisa</text>
+</svg>
