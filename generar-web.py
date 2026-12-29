@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -87,6 +87,7 @@ def url_imagen(destino, base_dir):
 
 def inline(t, base_dir):
     t = html.escape(t)
+    t = re.sub(r"\[\[([^\]]+)\]\]\(", r"[\1](", t)  # enlaces tipo wiki [[texto]](url)
     # imágenes
     def img(m):
         alt, destino = m.group(1), html.unescape(m.group(2))
