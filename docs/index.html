@@ -56,7 +56,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.5.2</span>
+<span class="version">v0.5.3</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
@@ -138,6 +138,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <a href="#cap-6-9-4-cajas">Cajas/Cierres para impresoras</a>
 <a href="#cap-6-9-presupuestos-v2">presupuestos v2</a>
 <a href="#cap-6-10-acelerando-impresiones">Acelerando impresiones</a>
+<a href="#cap-6-12-impresionresina">Impresión con resina</a>
 <div class="bloque">7 · Mantenimiento y control</div>
 <a href="#cap-7-0-mantenimiento">Mantenimiento de una impresora 3D</a>
 <a href="#cap-7-1-limpieza">Limpieza</a>
@@ -194,7 +195,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <h1>Curso de introducción a la impresión y el diseño 3D</h1>
 <p><img class="portada" src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/portada_curso3D.png" alt="Portada del curso de impresión 3D"></p>
 <p><strong>José Antonio Vacas · @javacasm</strong> · Curso práctico para aprender a diseñar en 3D
-y a trabajar con impresoras 3D, con software abierto. 112 documentos en una sola
+y a trabajar con impresoras 3D, con software abierto. 113 documentos en una sola
 página: usa el índice de la izquierda (☰ en el móvil) o el buscador para saltar a cada capítulo.
 El ✎ junto a cada título abre su Markdown en GitHub.</p>
 <p>Fuentes en <a href="https://github.com/javacasm/curso3D" target="_blank" rel="noopener">github.com/javacasm/curso3D</a> ·
@@ -3898,6 +3899,131 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <p>Klipper: <a href="https://www.klipper3d.org/" target="_blank" rel="noopener">https://www.klipper3d.org/</a> Mainsail: <a href="https://docs.mainsail.xyz/" target="_blank" rel="noopener">https://docs.mainsail.xyz/</a></p>
 <h4>Kingroon</h4>
 <p><a href="https://kingroon.com/blogs/3d-print-101/how-to-prepare-klipper-firmware-for-kingroon-kp3s-using-fluiddpi" target="_blank" rel="noopener">https://kingroon.com/blogs/3d-print-101/how-to-prepare-klipper-firmware-for-kingroon-kp3s-using-fluiddpi</a></p></section>
+<section class="capitulo" id="cap-6-12-impresionresina"><h3>Impresión con resina <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/6.12.ImpresionResina.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>Hasta ahora hemos impreso fundiendo un hilo de plástico. La impresión con resina hace lo contrario: parte de un líquido y lo endurece con luz, capa a capa. El resultado es otra liga en detalle, a cambio de un proceso más engorroso y con más cuidados de seguridad.</p>
+<p>Este capítulo es general, válido para cualquier impresora de resina de pantalla (MSLA). Al final hay una sección con los pasos concretos de la <strong>Creality HALOT-ONE-PLUS</strong>, la impresora de resina que usamos en el curso del IES Fuente la Peña, junto con la estación de lavado y curado <strong>Elegoo Mercury Plus V3.0</strong> y la resina <strong>Elegoo Water-Washable V2.0</strong> lavable al agua.</p>
+<h3>Cómo funciona</h3>
+<p>La impresora tiene una cubeta con el fondo transparente —una película de <strong>FEP</strong>— llena de resina líquida fotosensible. Debajo hay una pantalla LCD monocroma y una fuente de luz ultravioleta de 405 nm. En cada capa, la pantalla muestra la silueta de esa capa y deja pasar la luz solo por ahí: la resina tocada por la luz se endurece en segundos y queda pegada a la plataforma, que cuelga boca abajo. La plataforma sube un poco, la resina vuelve a cubrir el fondo, y se expone la capa siguiente. La pieza crece colgando, al revés que en filamento.</p>
+<p>En las impresoras SLA «de verdad» un láser dibuja la capa; en las MSLA domésticas, como la nuestra, la pantalla la expone entera de golpe. Esa es la clave de su velocidad: da igual que la capa sea un punto o llene la plataforma, tarda lo mismo.</p>
+<h3>Resina frente a filamento</h3>
+<div class="tabla"><table>
+<tr><th></th><th>Filamento (FDM)</th><th>Resina (MSLA)</th></tr>
+<tr><td>Material</td><td>Hilo de plástico en bobina</td><td>Líquido fotosensible en botella</td></tr>
+<tr><td>Cómo se forma la capa</td><td>Boquilla que deposita plástico fundido</td><td>Luz UV que endurece la resina</td></tr>
+<tr><td>Detalle</td><td>Limitado por la boquilla (0,4 mm)</td><td>Píxel de ~0,04 mm: diez veces más fino</td></tr>
+<tr><td>Altura de capa típica</td><td>0,12–0,28 mm</td><td>0,025–0,05 mm</td></tr>
+<tr><td>Velocidad</td><td>Depende del tamaño de la pieza</td><td>Depende solo de la altura: capas por hora</td></tr>
+<tr><td>Tamaño de pieza</td><td>220–330 mm habituales</td><td>130–220 mm habituales</td></tr>
+<tr><td>Colores</td><td>Multicolor con AMS, fácil</td><td>Un color por cubeta; pintar después</td></tr>
+<tr><td>Resistencia</td><td>PLA/PETG/ABS tenaces, piezas funcionales</td><td>Estándar frágil; hay resinas tenaces caras</td></tr>
+<tr><td>Postproceso</td><td>Quitar soportes y listo</td><td>Lavar, curar, retirar soportes, lijar marcas</td></tr>
+<tr><td>Seguridad</td><td>Ventilar; poco más</td><td>Guantes, gafas, ventilación, residuos peligrosos</td></tr>
+<tr><td>Coste del material</td><td>PLA 12–20 €/kg</td><td>Resina 17–40 €/l según tipo</td></tr>
+<tr><td>Olor</td><td>Poco (PLA) o moderado (ABS)</td><td>Notable; filtro de carbón y ventilación</td></tr>
+</table></div>
+<p><strong>Cuándo resina</strong>: miniaturas, figuras, joyería, moldes, piezas con detalle fino o superficies muy lisas, y tandas de piezas pequeñas iguales —llenar la plataforma no cuesta más tiempo que una sola—.</p>
+<p><strong>Cuándo filamento</strong>: piezas grandes, funcionales o que deban aguantar golpes, multicolor, y trabajo en aula sin zona de lavado: el filamento es limpio y seguro en comparación.</p>
+<h3>Velocidad y calidad, con números</h3>
+<p>Una capa de resina de 0,05 mm tarda unos 2–3 s de exposición más la subida y bajada de la plataforma: en la práctica, <strong>20–40 mm de altura por hora</strong>. Una figura de 10 cm sale en unas 3 horas, sean una o diez figuras en la plataforma. En filamento, esa misma figura puede tardar similar, pero diez figuras tardan diez veces más.</p>
+<p>La calidad se nota en tres cosas: el detalle (píxel de 0,04 mm frente a línea de 0,4 mm), la superficie (sin líneas de capa visibles a 0,05 mm) y la isotropía (la pieza es maciza y homogénea, no capas pegadas con relleno). A cambio, la resina estándar es frágil y amarillea con el sol si no se pinta o barniza.</p>
+<h3>Tipos de resina</h3>
+<p>Todas las de este capítulo curan a 405 nm, el estándar doméstico:</p>
+<ul>
+<li><strong>Estándar</strong>: la barata y con más detalle. Frágil; para figuras y prototipos visuales.
+</li>
+<li><strong>Lavable al agua (water-washable)</strong>: se limpia con agua en vez de alcohol isopropílico. Ideal para el aula, aunque algo más frágil y con tendencia a agrietarse si no se cura bien. Es la que usamos: Elegoo Water-Washable V2.0.
+</li>
+<li><strong>Tipo ABS / tenaz (tough)</strong>: imita la resistencia del ABS, aguanta golpes y flexa algo. Para piezas funcionales.
+</li>
+<li><strong>Flexible</strong>: como goma, para juntas, ruedas, fundas.
+</li>
+<li><strong>Transparente / translúcida</strong>: para lentes, difusores, piezas con luz dentro; exige pulido para quedar clara.
+</li>
+<li><strong>Dental y de fundición (castable)</strong>: profesionales; la de fundición se quema sin dejar ceniza para joyería a la cera perdida.
+</li>
+<li><strong>De alta temperatura / ingeniería</strong>: aguantan calor y carga; caras.
+</li></ul>
+<p>Regla práctica: estándar o lavable al agua para aprender; tenaz cuando la pieza tenga que trabajar.</p>
+<h3>El flujo de trabajo completo</h3>
+<ol>
+<li><strong>Laminar</strong> en CHITUBOX, Lychee o HALOT BOX: orientar la pieza inclinada (30–45°), poner soportes, vaciarla si es grande (con agujeros de drenaje) y ajustar exposición según la resina.
+</li>
+<li><strong>Imprimir</strong>: plataforma nivelada, cubeta con resina, tapa puesta.
+</li>
+<li><strong>Escurrir y despegar</strong> la pieza con espátula, con guantes.
+</li>
+<li><strong>Lavar</strong>: agua (resina lavable) o alcohol isopropílico, unos minutos, para quitar la resina líquida de la superficie.
+</li>
+<li><strong>Secar y retirar soportes</strong>: mejor antes del curado final, cuando la pieza aún está algo blanda; con gafas, porque saltan trozos.
+</li>
+<li><strong>Curar</strong> con luz UV unos minutos hasta que la superficie deje de estar pegajosa. Sin curar, la pieza sigue siendo tóxica al tacto.
+</li>
+<li><strong>Acabado</strong>: lijar marcas de soporte, imprimar y pintar.
+</li></ol>
+<p>Los soportes en resina no sostienen «en el aire» como en filamento: sujetan la pieza contra la fuerza de despegue del FEP en cada capa. Por eso la orientación inclinada y los soportes bien repartidos importan tanto; una cara plana grande paralela a la plataforma es la receta del fallo.</p>
+<h3>Seguridad: no es opcional</h3>
+<p>La resina líquida es irritante y sensibilizante: el contacto repetido con la piel puede crear alergia permanente. Normas mínimas:</p>
+<ul>
+<li><strong>Guantes de nitrilo</strong> siempre que se toque resina, cubeta, pieza sin curar o el lavado. Nada de guantes de látex.
+</li>
+<li><strong>Gafas</strong> al despegar piezas y retirar soportes.
+</li>
+<li><strong>Ventilación</strong> y, si puede ser, filtro de carbón activado; no imprimir resina en un aula cerrada con alumnado alrededor.
+</li>
+<li><strong>Nada de resina por el desagüe</strong>, ni el agua de lavado: se deja curar al sol o con UV y los sólidos van a punto limpio. El agua de la resina lavable también lleva resina disuelta.
+</li>
+<li><strong>Luz solar lejos</strong> de la cubeta y la botella: cura la resina.
+</li>
+<li>Derrames: papel absorbente, curar los restos con UV y a la basura de residuos, nunca al fregadero.
+</li></ul>
+<h3>Fallos típicos</h3>
+<ul>
+<li><strong>La pieza no se pega a la plataforma</strong>: nivelación, plataforma sucia o poca exposición de las primeras capas.
+</li>
+<li><strong>Quedan trozos pegados al FEP</strong>: soportes insuficientes o exposición corta. Hay que retirarlos con cuidado, sin rayar ni perforar la película: si el FEP se perfora, la resina cae sobre la pantalla y la avería es seria.
+</li>
+<li><strong>Capas separadas o pieza blanda</strong>: exposición insuficiente o resina fría (por debajo de ~20 °C trabaja mal).
+</li>
+<li><strong>Detalle «inflado»</strong>: sobreexposición; bajar segundos por capa.
+</li></ul>
+<h3>En concreto: HALOT-ONE-PLUS y Mercury Plus</h3>
+<p>La impresora del curso, con datos del fabricante Creality:</p>
+<ul>
+<li>Pantalla LCD monocroma de 7,9&quot; 4K (4320 × 2560), píxel de 0,04 mm.
+</li>
+<li>Volumen de impresión 172 × 102 × 160 mm.
+</li>
+<li>Luz UV de 405 nm, 1–4 s por capa según resina.
+</li>
+<li>Filtro de carbón activado, pantalla táctil de 5&quot;, Wi-Fi y USB.
+</li>
+<li>Laminadores compatibles: HALOT BOX (el de Creality), CHITUBOX y Lychee.
+</li></ul>
+<p>Pasos concretos en esta máquina:</p>
+<ol>
+<li><strong>Antes de imprimir</strong>: comprobar que la película FEP de la cubeta está sana y tensa —la del centro estaba perforada y hay que cambiarla antes de usarla; la medida es 216 × 158 mm y 0,15 mm de grosor, y la caja incluía un recambio—. Nivelar la plataforma con el papel de calibración aflojando los cuatro tornillos, como indica el manual.
+</li>
+<li><strong>Laminar</strong> en CHITUBOX eligiendo la HALOT-ONE-PLUS; capa de 0,05 mm. Para la Elegoo Water-Washable V2.0, punto de partida habitual en pantalla mono: primeras capas 25–35 s, capas normales 2–2,5 s. Son valores de partida, no garantía: se ajustan con una pieza de calibración.
+</li>
+<li><strong>Imprimir</strong> desde USB o Wi-Fi, con la tapa puesta y ventilación.
+</li>
+<li><strong>Lavar</strong> en la Mercury Plus V3.0: cubeta con agua (nuestra resina es lavable al agua), plataforma o cesta dentro, 3–5 minutos. El agua usada no va al desagüe: se cura al sol y se filtra.
+</li>
+<li><strong>Curar</strong> en la misma Mercury Plus, plato giratorio y UV 3–5 minutos según tamaño, hasta que no pegue.
+</li>
+<li><strong>Limpiar</strong>: filtrar la resina sobrante de la cubeta a la botella con embudo y filtro si va a pasar días sin usarse; revisar el FEP tras cada fallo.
+</li></ol>
+<h3>Referencias</h3>
+<ul>
+<li>Creality, ficha y parámetros de resina de la serie HALOT: <a href="https://www.creality.com" target="_blank" rel="noopener">https://www.creality.com</a> (buscar HALOT-ONE PLUS).
+</li>
+<li>Elegoo, resina Water-Washable V2.0 y Mercury Plus V3.0, con su ficha de seguridad (SDS): <a href="https://www.elegoo.com" target="_blank" rel="noopener">https://www.elegoo.com</a>
+</li>
+<li>CHITUBOX, laminador gratuito: <a href="https://www.chitubox.com" target="_blank" rel="noopener">https://www.chitubox.com</a>
+</li>
+<li>Lychee Slicer: <a href="https://mango3d.io" target="_blank" rel="noopener">https://mango3d.io</a>
+</li>
+<li>Glosario del curso: <a href="#cap-0-6-glosario">Glosario</a> — resina, curado, IPA y SLA/MSLA.
+</li></ul></section>
 <h2 class="bloque-titulo">7 · Mantenimiento y control</h2>
 <section class="capitulo" id="cap-7-0-mantenimiento"><h3>Mantenimiento de una impresora 3D <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/7.0.Mantenimiento.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>Si queremos que nuestra impresora 3D mantenga un buen nivel de funcionamiento, es necesario que apliquemos con cierta frecuencia acciones de mantenimiento.</p>
 <p>Si nuestro uso es el típico doméstico bastará con aplicar medidas cuando las veamos necesarias, es lo que se dice un mantenimiento pasivo: se detecta el problema o la pérdida de rendimiento y se actúa.</p>
@@ -5370,7 +5496,7 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.5.2 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.3 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let avisoInstalar = null;

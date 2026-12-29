@@ -25,7 +25,7 @@ alternativas gratuitas más habituales.
 
 ## Contenidos
 
-El [índice completo](./0.0.0.indice.md) enlaza los 112 documentos del
+El [índice completo](./0.0.0.indice.md) enlaza los 113 documentos del
 curso, agrupados en bloques:
 
 0. Introducción · 1. El proceso de impresión · 2. Modelos y filamentos ·
