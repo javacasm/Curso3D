@@ -56,7 +56,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.5.0</span>
+<span class="version">v0.5.1</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
@@ -73,6 +73,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <a href="#cap-0-3-tecnologias3d">Tecnologías de impresión 3D</a>
 <a href="#cap-0-4-comprarimpresora3d">Comprar una impresora</a>
 <a href="#cap-0-5-guiarapida">Guía super rápida de uso para impacientes</a>
+<a href="#cap-0-6-glosario">Glosario de términos técnicos</a>
 <div class="bloque">1 · El proceso de impresión</div>
 <a href="#cap-1-0-procesoimpresion3d">Proceso de impresión 3D</a>
 <div class="bloque">2 · Modelos y filamentos</div>
@@ -193,7 +194,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <h1>Curso de introducción a la impresión y el diseño 3D</h1>
 <p><img class="portada" src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/portada_curso3D.png" alt="Portada del curso de impresión 3D"></p>
 <p><strong>José Antonio Vacas · @javacasm</strong> · Curso práctico para aprender a diseñar en 3D
-y a trabajar con impresoras 3D, con software abierto. 111 documentos en una sola
+y a trabajar con impresoras 3D, con software abierto. 112 documentos en una sola
 página: usa el índice de la izquierda (☰ en el móvil) o el buscador para saltar a cada capítulo.
 El ✎ junto a cada título abre su Markdown en GitHub.</p>
 <p>Fuentes en <a href="https://github.com/javacasm/curso3D" target="_blank" rel="noopener">github.com/javacasm/curso3D</a> ·
@@ -801,6 +802,93 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 </li>
 <li>Seleccionamos en la impresora el fichero a imprimir y pulsamos <strong>Print</strong>
 </li></ul></section>
+<section class="capitulo" id="cap-0-6-glosario"><h3>Glosario de términos técnicos <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/0.6.Glosario.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>Los términos que aparecen en el curso, explicados en llano y en orden alfabético. Si un término se usa en un capítulo, aquí está su definición corta; el capítulo enlazado lo desarrolla.</p>
+<h3>A</h3>
+<p><strong>ABS</strong>: plástico resistente y algo flexible, clásico en impresión 3D. Necesita cama caliente y, a ser posible, cámara cerrada, porque se contrae al enfriar y huele al imprimir. Ver <a href="#cap-2-5-filamentos">Filamentos</a>.</p>
+<p><strong>Adherencia</strong>: lo bien que la primera capa se pega a la base. Si falla, la pieza se despega a mitad de impresión. Ver <a href="#cap-1-0-procesoimpresion3d">Proceso de impresión 3D</a>.</p>
+<p><strong>Altura de capa</strong>: grosor de cada capa impresa, en milímetros. Lo habitual es 0,20 mm; capas más finas dan más detalle y tardan más.</p>
+<p><strong>AMS / AMS lite</strong>: sistema de Bambu Lab que guarda varias bobinas y cambia de filamento automáticamente, para imprimir en varios colores o materiales. El AMS lite es la versión abierta de la A1.</p>
+<p><strong>Arachne</strong>: motor de generación de paredes de PrusaSlicer y Bambu Studio que varía el ancho de línea para rellenar mejor los huecos estrechos, por ejemplo en letras pequeñas.</p>
+<p><strong>Atasco</strong>: el filamento deja de salir por la boquilla, por suciedad, temperatura inadecuada o un nudo en la bobina. Ver <a href="#cap-8-0-0-fallosimpresion">Fallos de impresión</a>.</p>
+<h3>B</h3>
+<p><strong>Base o cama</strong>: superficie sobre la que se imprime. Suele calentarse para mejorar la adherencia. Ver <a href="#cap-4-0-1-componentesimpresora3d">Componentes</a>.</p>
+<p><strong>Boquilla (nozzle)</strong>: pieza metálica con un agujero diminuto —lo habitual, 0,4 mm— por el que sale el plástico fundido. Su diámetro marca el detalle mínimo y la velocidad posible.</p>
+<p><strong>Borde (brim)</strong>: falda plana que el laminador añade alrededor de la base de la pieza para que no se despegue; se retira al terminar.</p>
+<p><strong>Bowden</strong>: sistema en el que el motor del extrusor está lejos del cabezal y empuja el filamento por un tubo. Ligero, pero peor para filamentos flexibles que el accionamiento directo.</p>
+<h3>C</h3>
+<p><strong>Calibración</strong>: ajustes para que la impresora imprima con las medidas y el flujo correctos: nivelación, temperatura, flujo, retracción…</p>
+<p><strong>Cama caliente</strong>: base que se calienta (60 °C típicos para PLA) para que la pieza se pegue y no se deforme.</p>
+<p><strong>Cámara cerrada</strong>: impresora con caja que mantiene el calor dentro. Necesaria para ABS y otros materiales que se contraen; la P1S la trae de serie.</p>
+<p><strong>CoreXY</strong>: arquitectura en la que dos motores mueven el cabezal en X e Y mediante correas cruzadas y la cama solo sube y baja. Rápida y precisa; es la de la P1S y la K1.</p>
+<p><strong>Curado (resina)</strong>: endurecimiento final de una pieza de resina con luz ultravioleta, tras lavarla. Ver el capítulo de resina cuando esté.</p>
+<h3>D</h3>
+<p><strong>Delaminación</strong>: las capas se separan entre sí, normalmente por falta de temperatura o de ventilación excesiva.</p>
+<p><strong>Directo (direct drive)</strong>: el motor del extrusor va montado sobre el cabezal, empujando el filamento a pocos centímetros de la boquilla. Mejor control y apto para flexibles.</p>
+<h3>E</h3>
+<p><strong>Elefante (pata de elefante)</strong>: la primera capa queda más ancha que el resto por exceso de temperatura o de aplastamiento contra la cama.</p>
+<p><strong>Expansión horizontal</strong>: ajuste del laminador que ensancha o estrecha la pieza en XY para compensar tolerancias, por ejemplo en encajes.</p>
+<p><strong>Extrusor</strong>: conjunto que empuja el filamento hacia el fusor. Puede ser Bowden o directo.</p>
+<h3>F</h3>
+<p><strong>Falda (skirt)</strong>: línea de purga que se imprime alrededor de la pieza antes de empezar, para cebar la boquilla. No toca la pieza.</p>
+<p><strong>FDM / FFF</strong>: la tecnología de las impresoras de filamento: fundir plástico y depositarlo capa a capa. FFF es el nombre libre; FDM era marca de Stratasys.</p>
+<p><strong>Filamento</strong>: el plástico en forma de hilo enrollado en bobina que consume la impresora. Diámetros habituales: 1,75 mm y 2,85 mm, que no son intercambiables. Ver <a href="#cap-2-5-filamentos">Filamentos</a>.</p>
+<p><strong>Final de carrera</strong>: sensor que indica a la impresora que un eje ha llegado a su posición de referencia, al hacer el <em>homing</em>.</p>
+<p><strong>Firmware</strong>: el programa interno que controla la impresora: motores, temperaturas y sensores. Klipper, Marlin y los propietarios de Bambu o Creality son firmwares.</p>
+<p><strong>Flujo</strong>: cantidad de plástico que sale por la boquilla respecto a la teórica. Si sobra, la pieza sale basta; si falta, quedan huecos.</p>
+<p><strong>Fotogrametría</strong>: crear un modelo 3D a partir de muchas fotos de un objeto tomadas desde distintos ángulos. Ver <a href="#cap-9-10-escaneado3d">Escaneado 3D</a>.</p>
+<p><strong>Fusor (hotend)</strong>: parte caliente del cabezal que funde el filamento antes de la boquilla. Incluye calefactor, sensor de temperatura y disipador.</p>
+<h3>G</h3>
+<p><strong>G-code</strong>: el fichero de instrucciones que ejecuta la impresora: movimientos, temperaturas y extrusión, línea a línea. Lo genera el laminador.</p>
+<p><strong>Giroide</strong>: patrón de relleno ondulado, resistente en todas direcciones y sin cruces; el recomendado por defecto en este curso.</p>
+<h3>H</h3>
+<p><strong>Homing</strong>: movimiento inicial con el que la impresora busca sus posiciones de referencia en los tres ejes.</p>
+<p><strong>Hilos (stringing)</strong>: hilillos de plástico entre partes de la pieza al desplazarse el cabezal. Se reducen con retracción y temperatura adecuada.</p>
+<h3>I</h3>
+<p><strong>IPA</strong>: alcohol isopropílico, usado para lavar piezas de resina y limpiar la base de impresión.</p>
+<h3>L</h3>
+<p><strong>Laminador (slicer)</strong>: programa que convierte el modelo 3D en capas y genera el G-code: Cura, PrusaSlicer, Bambu Studio… Ver <a href="#cap-3-0-slicers">Laminadores</a>.</p>
+<p><strong>Litofanía</strong>: imagen en relieve que se ve al trasluz, impresa con distintos grosores según el brillo.</p>
+<h3>M</h3>
+<p><strong>Malla (mesh)</strong>: la superficie del modelo 3D descrita como triángulos. Un STL es una malla; si tiene agujeros o triángulos mal orientados, el laminador puede fallar.</p>
+<p><strong>Multicolor / multimaterial</strong>: imprimir con varios filamentos en la misma pieza, cambiando de bobina por capa o por zona. Con AMS se hace automáticamente; sin él, con pausas manuales. Ver <a href="#cap-6-3-3-multicolor">Multicolor</a>.</p>
+<h3>N</h3>
+<p><strong>Nivelación</strong>: dejar la cama paralela al movimiento del cabezal y a la distancia correcta de la boquilla. Hoy casi siempre es automática, con sensor.</p>
+<h3>O</h3>
+<p><strong>OBJ</strong>: formato de modelo 3D, como el STL pero con posibilidad de guardar colores y texturas.</p>
+<p><strong>OctoPrint</strong>: programa que controla la impresora desde un ordenador o una Raspberry Pi por red, con cámara y complementos. Ver <a href="#cap-7-5-1-octoprint">OctoPrint</a>.</p>
+<p><strong>Orientación</strong>: posición en la que se coloca la pieza en la cama. Afecta a soportes, resistencia y acabado; elegirla bien ahorra horas.</p>
+<h3>P</h3>
+<p><strong>Paredes (perímetros)</strong>: contornos que forman el exterior de la pieza en cada capa. Más paredes, más resistencia.</p>
+<p><strong>PEI</strong>: material de las placas de impresión flexibles actuales: la pieza se pega en caliente y se suelta al enfriar y flexionar la placa.</p>
+<p><strong>PETG</strong>: plástico resistente, algo flexible y fácil de imprimir, intermedio entre PLA y ABS. Muy usado para piezas funcionales.</p>
+<p><strong>PLA</strong>: el plástico más fácil y habitual para empezar: se imprime a baja temperatura, sin cámara y con poco olor. No aguanta calor ni exterior prolongado.</p>
+<p><strong>Placa de impresión</strong>: lámina extraíble sobre la cama, normalmente de acero flexible con PEI. Se flexiona para despegar la pieza.</p>
+<p><strong>Pórtico (gantry)</strong>: estructura que sostiene el cabezal y se mueve sobre la cama en las impresoras tipo Ender o A1 (cartesianas).</p>
+<p><strong>Puente (bridge)</strong>: tramo horizontal impreso en el aire entre dos apoyos. Los laminadores lo tratan con más ventilación y velocidad.</p>
+<p><strong>Purga</strong>: plástico que se desperdicia al cambiar de color o material para limpiar la boquilla del filamento anterior. En multicolor puede superar al de la propia pieza.</p>
+<p><strong>PVA</strong>: filamento soluble en agua, usado como soporte que se disuelve sin dejar marcas; típico del segundo extrusor de la UltiMaker S6.</p>
+<h3>R</h3>
+<p><strong>Raft</strong>: plataforma gruesa que se imprime bajo la pieza para mejorar la adherencia en camas difíciles. Hoy casi no se usa.</p>
+<p><strong>Relleno (infill)</strong>: estructura interna de la pieza, en porcentaje. Un 15 % giroide basta para la mayoría de piezas.</p>
+<p><strong>Resina</strong>: líquido fotosensible de las impresoras SLA/MSLA, que se endurece con luz ultravioleta capa a capa. Exige guantes, ventilación, lavado y curado.</p>
+<p><strong>Retracción</strong>: movimiento de retirar un poco el filamento al desplazarse el cabezal, para que no gotee ni deje hilos.</p>
+<h3>S</h3>
+<p><strong>SLA / MSLA</strong>: impresión con resina y luz: un láser (SLA) o una pantalla LCD con ultravioletas (MSLA) endurece cada capa. Mucho detalle, proceso más engorroso.</p>
+<p><strong>SLS</strong>: sinterizado por láser de polvo de nailon; industrial, sin soportes. Se menciona en <a href="#cap-0-3-tecnologias3d">Tecnologías</a>.</p>
+<p><strong>Soporte</strong>: estructura temporal que sostiene las partes de la pieza que quedan en el aire. Se retira al terminar. Ver <a href="#cap-3-7-soportes">Soportes</a>.</p>
+<p><strong>STL</strong>: el formato clásico de modelo 3D para imprimir: solo la malla de triángulos, sin color ni unidades.</p>
+<p><strong>Stringing</strong>: ver <em>Hilos</em>.</p>
+<h3>T</h3>
+<p><strong>Termistor</strong>: sensor que mide la temperatura del fusor y de la cama.</p>
+<p><strong>Tolerancia</strong>: holgura que hay que dejar entre piezas que encajan, porque la impresora no es exacta al micrómetro. Suele rondar 0,2 mm.</p>
+<p><strong>Torre de purga</strong>: bloque que se imprime junto a la pieza multicolor para purgar el color anterior en cada cambio.</p>
+<p><strong>TPU</strong>: filamento flexible, como goma. Se imprime despacio y, en sistemas AMS, mejor fuera del cambiador, en alimentación directa.</p>
+<p><strong>Tubo de PTFE</strong>: tubo de teflón que guía el filamento desde la bobina o el AMS hasta el cabezal.</p>
+<h3>V</h3>
+<p><strong>Voladizo</strong>: parte de la pieza que sobresale sin apoyo debajo. Hasta unos 45° se imprime sin soporte; más allá, lo necesita.</p>
+<p><strong>Volumen de impresión</strong>: tamaño máximo de pieza que cabe en la impresora, en X × Y × Z milímetros.</p>
+<h3>W</h3>
+<p><strong>Warping</strong>: la pieza se levanta por las esquinas al enfriarse y contraerse, típico del ABS sin cámara cerrada.</p></section>
 <h2 class="bloque-titulo">1 · El proceso de impresión</h2>
 <section class="capitulo" id="cap-1-0-procesoimpresion3d"><h3>Proceso de impresión 3D <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/1.0.ProcesoImpresion3D.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>El Proceso de impresión consiste siempre en los mismos pasos:</p>
 <ol>
@@ -5282,7 +5370,7 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.5.0 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.1 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let avisoInstalar = null;

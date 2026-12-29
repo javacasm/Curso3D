@@ -1,4 +1,4 @@
-const CACHE = "curso3d-v0.5.0";
+const CACHE = "curso3d-v0.5.1";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([".", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"])).then(() => self.skipWaiting()));
 });
