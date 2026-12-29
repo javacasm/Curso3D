@@ -1,21 +1,17 @@
-# Impresión y diseño 3D 
+# Impresión y diseño 3D
 
-### José Antonio Vacas @javacasm
+### José Antonio Vacas · @javacasm
 
-![CCbySA](images/CCbySQ_88x31.png)
+![CC BY-SA](images/CCbySQ_88x31.png)
 
-## [https://bit.ly/3DCurso](https://bit.ly/3DCurso)
+**Web del curso: https://javacasm.github.io/Curso3D/** — todos los
+capítulos en una página, con índice, buscador, tema claro/oscuro y tamaño
+de letra ajustable.
 
-
-## Introducción a la impresión 3D
-
-Se trata un curso práctico en el que los participantes aprendan a utilizar el Software necesario para Diseñar en 3D y para trabajar con impresoras 3D.
-
-Se usará software abierto, viéndose algunas de las alternativas gratuitas.
-
-El alumno utilizará el ordenador para hacer diseños y utilizará el software de manejo de impresión 3D para ver cómo se imprimiría realmente.
-
-Se hablará del manejo de impresoras 3D, viendo su estructura y cómo manejarlas.
+Curso práctico de introducción a la impresión y el diseño 3D: de dónde
+sacar modelos a diseñarlos, laminar, imprimir, mantener la impresora y
+diagnosticar fallos. Se usa software abierto, viendo también las
+alternativas gratuitas más habituales.
 
 ## Objetivos
 
@@ -27,73 +23,25 @@ Se hablará del manejo de impresoras 3D, viendo su estructura y cómo manejarlas
 * Analizar los distintos programas de laminado del mercado y sus configuraciones.
 * Obtener piezas en distintos materiales para analizar tolerancias, retracciones y calibrado.
 
-## [Contenidos](./0.0.0.indice.md)
+## Contenidos
 
-## 0. [Introducción a la impresión 3D](./0.0.Introduccion3D.md)
-* [Origen](./0.1.Historia.md), desarrollo y actualidad
-* [Aplicaciones](./0.2.Aplicaciones.md)
-* [Tecnologías de impresión](./0.3.Tecnologias3D.md)
-* [Qué Comprar](./0.4.ComprarImpresora3D.md)
+El [índice completo](./0.0.0.indice.md) enlaza los 136 documentos del
+curso, agrupados en bloques:
 
-## 1. [Proceso de impresión](./1.0.ProcesoImpresion3D.md)
-* [Guía Rápida](./0.5.GuiaRapida.md)
+0. Introducción · 1. El proceso de impresión · 2. Modelos y filamentos ·
+3. Laminadores · 4. La impresora: estructura y montaje · 5. Uso de la
+impresora · 6. Mejoras y técnicas · 7. Mantenimiento y control ·
+8. Fallos de impresión · 9. Diseño 3D · Extras y notas · Objetivos y
+ejercicios
 
-## 2. Modelos
-* [Repositorios de diseños](./2.0.0.Repositorios.md)
-* [Otros repositorios](./2.0.1.Otros_Repositorios.md)
-    
-## 3. Programas para imprimir
-* [Slicers](./3.0.Slicers.md)
-* [Cura](./3.1.Cura.md)
-* [PrusaSlicer](./3.2.Prusaslicer.md)
-* [Arregladores de piezas](./3.4.ReparacionPiezas.md)
+## Cómo se mantiene
 
-  
-## 4. Materiales
-* [Materiales y sus parámetros](./2.5.Filamentos.md)
-* Tipos
-* Usos
-* Calidades y precios
+Los capítulos son ficheros Markdown numerados en la raíz del repo. La web
+se genera desde ellos con `generar-web.py` (escribe `docs/index.html`) y el
+índice con `generar-indice.py`; al añadir un capítulo, ejecutar ambos y
+subir el resultado.
 
-## 5. Montaje y puesta a punto
-* [Estructura de una impresora](./4.0.0.EstructuraImpresora3D.md)
-* [Tipos de impresoras](5.1.0.Impresoras3D.md) y [geometrías](./4.1.0.Geometrías.md)
-* [Modelos de impresoras 3D](./4.1.7.Impresoras3D_variantes.md)
-* [Montaje](./4.2.Montaje_Ender3.md)
-* Calibración
-* Pruebas
+## Licencia
 
-## 6. [Uso](./5.0.0.UsoImpresoras3D.md)
-* Menus
-* AutoHome y calibración
-* Impresión
-* Cambio filamento
-* [Proyectos 3D](./6.6.Proyectos3D.md)
-* [Matenimiento](./7.0.Mantenimiento.md)
-    * Limpieza
-    * Engrasado
-    * Ajustes
-    * Tensión de las correas
-* [Mejoras de calidad](./6.9.0.MejoraCalidad.md)
-* Problemas más frecuentes
-    * Atascos
-    * Falta de calibración
-    * Falta de tensión de las correas
-    * Rotura o falta de ajuste de driver de motores
-    * [Fallos de impresión](./8.0.0.FallosImpresion.md)
-
-## 7. Diseño 3D: 
-* [Programas de diseño](./9.0.HerramientasDiseño3D.md)
-* [Diseñando con Tinkercad](./9.2.0.Tinkercad.md)
-* [Freecad](./9.3.Freecad.md)
-* [Blender](./9.4.Blender.md)
-* [BlockScad](./9.6.BlockScad.md)
-* [SketchUp](./9.5.SketchUp.md)
-* [2D to 3D](9.9.2d-To-3D.md)
-    
-
-## [Recursos](./Recursos.md)
-
-
-
-  
+[CC BY-SA 4.0](./LICENSE.md): puedes compartir y adaptar el curso citando
+la autoría y compartiendo con la misma licencia.

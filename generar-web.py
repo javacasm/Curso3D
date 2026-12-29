@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT if (ROOT / "0.0.0.indice.md").exists() else ROOT.parent / "revision-curso3D"
 
 EXCLUIR = {"README.md", "0.0.0.indice.md", "TODO.md", "Desarrollo_clases.md",
-           "Cabecera.md", "Cabecera_latex.md"}
+           "Cabecera.md", "Cabecera_latex.md", "LICENSE.md"}
 # Enlaces rotos conocidos -> destino correcto (informe de revisión v1)
 ARREGLOS = {
     "2.0.Repositorios.md": "2.0.0.Repositorios.md",

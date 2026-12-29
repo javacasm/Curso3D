@@ -7,8 +7,6 @@ Drive/3D/3dPen
 
 ## Estructura impresora
 
-Vídeo original: "/media/discos/videos/3D/5.0 estructura impresora.mp4"
-Casi editado /home/javacasm/Vídeos/3D/4.x.EstructuraImpresora
 Estructura de cartesiana y en especial ender 3 v2
 
 ## EJemplos
