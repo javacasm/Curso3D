@@ -2,6 +2,13 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de impresión y diseño 3D · javacasm</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e3a45">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Curso 3D">
 <meta name="description" content="Curso de introducción a la impresión y el diseño 3D de José Antonio Vacas (@javacasm), en abierto con licencia CC BY-SA.">
 <style>
 :root{--fondo:#fdfbf7;--texto:#22201c;--acento:#1d6fb8;--borde:#ddd5c7;--tarjeta:#fff;--cab:#f3eee3}
@@ -49,9 +56,10 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.4.2</span>
+<span class="version">v0.5.0</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
+<button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
 <button id="tema" aria-label="Cambiar tema">🌙</button>
 </header>
 <div class="layout">
@@ -5274,8 +5282,19 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.4.2 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.0 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+let avisoInstalar = null;
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); avisoInstalar = e;
+  document.getElementById("instalar").hidden = false;
+});
+document.getElementById("instalar").onclick = async () => {
+  if (!avisoInstalar) return;
+  avisoInstalar.prompt(); await avisoInstalar.userChoice;
+  avisoInstalar = null; document.getElementById("instalar").hidden = true;
+};
 const raiz=document.documentElement;
 if(localStorage.getItem('curso3d-tema')==='oscuro'){raiz.classList.add('oscuro');document.getElementById('tema').textContent='☀️';}
 let tam=parseFloat(localStorage.getItem('curso3d-tam')||'1');

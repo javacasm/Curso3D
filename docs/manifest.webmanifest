@@ -1,0 +1,31 @@
+{
+  "name": "Curso de impresión y diseño 3D",
+  "short_name": "Curso 3D",
+  "description": "Curso de introducción a la impresión y el diseño 3D, de José Antonio Vacas (@javacasm).",
+  "lang": "es",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0e3a45",
+  "theme_color": "#0e3a45",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

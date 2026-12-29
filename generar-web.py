@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.4.2"
+VERSION = "0.5.0"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -224,6 +224,13 @@ pagina = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de impresión y diseño 3D · javacasm</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e3a45">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Curso 3D">
 <meta name="description" content="Curso de introducción a la impresión y el diseño 3D de José Antonio Vacas (@javacasm), en abierto con licencia CC BY-SA.">
 <style>
 :root{{--fondo:#fdfbf7;--texto:#22201c;--acento:#1d6fb8;--borde:#ddd5c7;--tarjeta:#fff;--cab:#f3eee3}}
@@ -274,6 +281,7 @@ footer{{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <span class="version">v{VERSION}</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
+<button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
 <button id="tema" aria-label="Cambiar tema">🌙</button>
 </header>
 <div class="layout">
@@ -296,6 +304,17 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
 Web v{VERSION} ({FECHA}), generada desde los Markdown del repositorio</footer>
 <script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+let avisoInstalar = null;
+addEventListener("beforeinstallprompt", e => {{
+  e.preventDefault(); avisoInstalar = e;
+  document.getElementById("instalar").hidden = false;
+}});
+document.getElementById("instalar").onclick = async () => {{
+  if (!avisoInstalar) return;
+  avisoInstalar.prompt(); await avisoInstalar.userChoice;
+  avisoInstalar = null; document.getElementById("instalar").hidden = true;
+}};
 const raiz=document.documentElement;
 if(localStorage.getItem('curso3d-tema')==='oscuro'){{raiz.classList.add('oscuro');document.getElementById('tema').textContent='☀️';}}
 let tam=parseFloat(localStorage.getItem('curso3d-tam')||'1');
@@ -322,4 +341,39 @@ document.getElementById('buscador').addEventListener('input',e=>{{
 salida = ROOT / "docs" / "index.html"
 salida.parent.mkdir(exist_ok=True)
 salida.write_text(pagina, encoding="utf-8")
+manifiesto = {
+    "name": "Curso de impresión y diseño 3D",
+    "short_name": "Curso 3D",
+    "description": "Curso de introducción a la impresión y el diseño 3D, de José Antonio Vacas (@javacasm).",
+    "lang": "es",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#0e3a45",
+    "theme_color": "#0e3a45",
+    "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+(salida.parent / "manifest.webmanifest").write_text(
+    __import__("json").dumps(manifiesto, ensure_ascii=False, indent=2), encoding="utf-8")
+sw = """const CACHE = "curso3d-v""" + VERSION + """";
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll([".", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"])).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(fetch(e.request).then(r => {
+    const copia = r.clone();
+    caches.open(CACHE).then(c => c.put(e.request, copia));
+    return r;
+  }).catch(() => caches.match(e.request)));
+});
+"""
+(salida.parent / "sw.js").write_text(sw, encoding="utf-8")
 print(f"{len(capitulos)} capítulos -> {salida} ({salida.stat().st_size//1024} KB)")
