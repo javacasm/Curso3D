@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -124,11 +124,11 @@ def inline(t, base_dir):
 
 def md_a_html(texto, base_dir):
     lineas = texto.splitlines()
-    out, i, en_lista = [], 0, False
+    out, i = [], 0
+    pila = []  # listas abiertas: (sangría, "ul"/"ol")
     def cierra_lista():
-        nonlocal en_lista
-        if en_lista:
-            out.append(f"</{en_lista}>"); en_lista = False
+        while pila:
+            out.append(f"</li></{pila.pop()[1]}>")
     while i < len(lineas):
         l = lineas[i]
         if l.strip().startswith("```"):
@@ -151,16 +151,31 @@ def md_a_html(texto, base_dir):
                 out.append("<tr>" + "".join(f"<{tag}>{inline(c, base_dir)}</{tag}>" for c in fila) + "</tr>")
             out.append("</table></div>")
             continue
-        m = re.match(r"^(\s*)(?:[-*+]|\d+\.)\s+(.*)", l)
+        m = re.match(r"^(\s*)([-*+]|\d+\.)\s+(.*)", l)
         if m:
-            if not en_lista:
-                out.append("<ol>" if re.match(r"^\s*\d+\.", l) else "<ul>")
-                en_lista = out[-1][1:3]
-            item = m.group(2)
+            sangria = len(m.group(1).expandtabs(4))
+            tipo = "ol" if m.group(2)[0].isdigit() else "ul"
+            # Un ítem sin sangría tras subítems vuelve al nivel principal;
+            # los subítems con viñeta cuelgan del ítem numerado anterior.
+            if pila and sangria == 0 and pila[0][1] == "ol" and tipo == "ul":
+                sangria = 2
+            while pila and (sangria < pila[-1][0]
+                            or (sangria == pila[-1][0] and tipo != pila[-1][1])):
+                out.append(f"</li></{pila.pop()[1]}>")
+            if not pila or sangria > pila[-1][0]:
+                inicio = ""
+                if tipo == "ol":
+                    n = int(m.group(2).rstrip("."))
+                    if n != 1:
+                        inicio = f' start="{n}"'
+                out.append(f"<{tipo}{inicio}>"); pila.append((sangria, tipo))
+            else:
+                out.append("</li>")
+            item = m.group(3)
             while i + 1 < len(lineas) and re.match(r"^\s{2,}\S", lineas[i+1]) \
-                    and not re.match(r"^\s*[-*+]\s", lineas[i+1]):
+                    and not re.match(r"^\s*(?:[-*+]|\d+\.)\s", lineas[i+1]):
                 i += 1; item += " " + lineas[i].strip()
-            out.append(f"<li>{inline(item, base_dir)}</li>"); i += 1; continue
+            out.append(f"<li>{inline(item, base_dir)}"); i += 1; continue
         cierra_lista()
         m = re.match(r"^(#{1,6})\s+(.+)", l)
         if m:
