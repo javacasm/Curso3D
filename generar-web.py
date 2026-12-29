@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.5.4"
+VERSION = "0.5.5"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
