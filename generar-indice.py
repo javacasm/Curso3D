@@ -23,7 +23,7 @@ def titulo(path):
             t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", m.group(1))
             t = re.sub(r"https?://\S+", "", t)
             return re.sub(r"[*_`\[\]]", "", t).strip(" -–—")
-    return re.sub(r"^\d+(\.\d+)*\.?", "", path.stem).replace("_", " ").strip()
+    return re.sub(r"^\d+(\.\d+)+\.?", "", path.stem).replace("_", " ").strip()
 
 def clave(path):
     return [(0, int(p)) if p.isdigit() else (1, p.lower())

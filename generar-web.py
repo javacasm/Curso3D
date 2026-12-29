@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -56,7 +56,7 @@ def titulo_de(path, texto):
             t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", m.group(1))
             t = re.sub(r"https?://\S+", "", t)
             return re.sub(r"[*_`\[\]]", "", t).strip(" -–—")
-    nombre = re.sub(r"^\d+(\.\d+)*\.?", "", path.stem)
+    nombre = re.sub(r"^\d+(\.\d+)+\.?", "", path.stem)
     return nombre.replace("_", " ").replace("-", " ").strip() or path.stem
 
 def clave_orden(path):
