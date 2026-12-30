@@ -56,7 +56,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.5.6</span>
+<span class="version">v0.5.8</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
@@ -147,6 +147,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <a href="#cap-7-5-0-controlremotoimpresora">Control remoto</a>
 <a href="#cap-7-5-1-octoprint">Octoprint</a>
 <a href="#cap-7-5-2-octoprint-avanzado-v2">Octodash</a>
+<a href="#cap-7-5-3-bambuddy-bambulab">Control local de una Bambu Lab con Bambuddy</a>
 <a href="#cap-7-10-firmware">Firmware de la impresora</a>
 <div class="bloque">8 · Fallos de impresión</div>
 <a href="#cap-8-0-0-fallosimpresion">Problemas al imprimir</a>
@@ -195,7 +196,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <h1>Curso de introducción a la impresión y el diseño 3D</h1>
 <p><img class="portada" src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/portada_curso3D.png" alt="Portada del curso de impresión 3D"></p>
 <p><strong>José Antonio Vacas · @javacasm</strong> · Curso práctico para aprender a diseñar en 3D
-y a trabajar con impresoras 3D, con software abierto. 113 documentos en una sola
+y a trabajar con impresoras 3D, con software abierto. 114 documentos en una sola
 página: usa el índice de la izquierda (☰ en el móvil) o el buscador para saltar a cada capítulo.
 El ✎ junto a cada título abre su Markdown en GitHub.</p>
 <p>Fuentes en <a href="https://github.com/javacasm/curso3D" target="_blank" rel="noopener">github.com/javacasm/curso3D</a> ·
@@ -4096,7 +4097,13 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <section class="capitulo" id="cap-7-5-0-controlremotoimpresora"><h3>Control remoto <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/7.5.0.ControlRemotoImpresora.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>A medida que vamos imprimiendo más piezas nos damos cuenta de que es cómodo tener un control o al menos una supervisión remota de la impresora.</p>
 <p>En cualquier caso, hay que insistir en que no es conveniente dejar sin supervisión cercana la impresora mientras imprime, dado que no suelen ser máquinas profesionales con total garantía de seguridad. Un cortocircuito puede provocar un calentamiento de alguna parte de plástico y produciendose un incendio con facilidad.</p>
 <h3>Cámaras remotas</h3>
-<p>Una opción sencilla para supervisar son las cámaras remotas, que nos permiten acceder a las imágenes remotamente, pero en ningún caso vamos a tener control sobre la impresora, salvo que la integremos en un sistema domótico.</p></section>
+<p>Una opción sencilla para supervisar son las cámaras remotas, que nos permiten acceder a las imágenes remotamente, pero en ningún caso vamos a tener control sobre la impresora, salvo que la integremos en un sistema domótico.</p>
+<h3>Control remoto con software abierto</h3>
+<ul>
+<li><a href="#cap-7-5-1-octoprint">OctoPrint</a>: el clásico para impresoras abiertas, instalado en un equipo de la red local.
+</li>
+<li><a href="#cap-7-5-3-bambuddy-bambulab">Bambuddy</a>: el equivalente para Bambu Lab en modo LAN, sin pasar por la nube del fabricante.
+</li></ul></section>
 <section class="capitulo" id="cap-7-5-1-octoprint"><h3>Octoprint <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/7.5.1.Octoprint.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/logo_octoprint.png" alt="Octoprint" loading="lazy"></p>
 <p><a href="https://octoprint.org/" target="_blank" rel="noopener">Octoprint</a> es un software de control remoto y gestión de impresoras 3D. Podemos acceder al mismo vía Web, tras instalarlo en un equipo. Es OpenSource, creado por <a href="https://www.linkedin.com/in/ginahaeussge" target="_blank" rel="noopener">Gina Häußge</a> y a día de hoy va por la versión 1.6 con un ritmo de actualización y mantenimiento excelente. Es muy utilizado, tanto por usuarios particulares como por empresas.</p>
 <p>De hecho Prusa Research tiene una versión propia de octoprint (PrusaPrint) preparado para sus impresoras que se conecta directamente a la placa de la impresora.</p>
@@ -4315,6 +4322,117 @@ network={
 <p><a href="https://all3dp.com/2/octoprint-raspberry-pi-4-tutorial/" target="_blank" rel="noopener">https://all3dp.com/2/octoprint-raspberry-pi-4-tutorial/</a></p>
 <p><a href="https://howchoo.com/g/ntg5yzg1odk/using-octoprint-with-the-creality-ender-3-3d-printer" target="_blank" rel="noopener">https://howchoo.com/g/ntg5yzg1odk/using-octoprint-with-the-creality-ender-3-3d-printer</a></p>
 <p>Led on snapshot <a href="https://github.com/FormerLurker/Octolapse/issues/334" target="_blank" rel="noopener">https://github.com/FormerLurker/Octolapse/issues/334</a></p></section>
+<section class="capitulo" id="cap-7-5-3-bambuddy-bambulab"><h3>Control local de una Bambu Lab con Bambuddy <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/7.5.3.Bambuddy_BambuLab.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>Las impresoras Bambu Lab se pueden controlar desde el móvil con Bambu Handy, pero esa aplicación pasa por la nube de Bambu: si ponemos la impresora en <strong>modo LAN</strong> —solo red local, sin internet— Handy deja de funcionar. La alternativa abierta es <a href="https://bambuddy.cool" target="_blank" rel="noopener">Bambuddy</a>, un centro de control autoalojado y de código abierto (AGPL-3.0, proyecto de maziggy) que corre en un equipo de nuestra red y se usa desde el navegador o el móvil como PWA: estado, cámara, pausar/parar y lanzar impresiones sin cuenta ni nube. Es, en la práctica, el equivalente a <a href="#cap-7-5-1-octoprint">OctoPrint</a> para Bambu Lab.</p>
+<p>Bambuddy se comunica con la impresora por los servicios locales que esta expone en la red —MQTT con TLS en el puerto 8883 para estado y comandos, cámara en el 6000 en la serie A1 y FTPS en el 990 para ficheros—, documentados por la comunidad en <a href="https://wiki.openbambu.org/reference/lan-protocols" target="_blank" rel="noopener">OpenBambuAPI</a>.</p>
+<h3>Antes de empezar</h3>
+<ul>
+<li>La impresora y el equipo donde corra Bambuddy en la <strong>misma red local</strong>.
+</li>
+<li>Una <strong>microSD insertada</strong> en la impresora: Bambuddy la necesita para trabajar.
+</li>
+<li>Un equipo siempre encendido en la red: un PC con Linux o una Raspberry Pi 5 son ideales. La imagen oficial de Bambuddy es multiarquitectura (<code>linux/amd64</code> y <code>linux/arm64</code>), así que el mismo fichero de Docker vale para ambos.
+</li></ul>
+<h3>1. En la impresora: modo LAN y modo desarrollador</h3>
+<ol>
+<li>En la pantalla de la impresora: <strong>Settings → Network/WLAN</strong>.
+</li>
+<li>Activamos <strong>LAN Only Mode</strong>.
+</li>
+<li>Al activarlo aparece <strong>Developer Mode</strong>: lo activamos también. Sin él, el acceso de software de terceros es solo de lectura; con él, Bambuddy puede controlar la impresora. Es la vía oficial que Bambu abrió para software de terceros.
+</li>
+<li>Anotamos los tres datos que pedirá Bambuddy:
+</li></ol>
+<div class="tabla"><table>
+<tr><th>Dato</th><th>Dónde está en la pantalla de la A1</th></tr>
+<tr><td><strong>IP</strong></td><td>Settings → tercera página → <strong>LAN Only Mode</strong> (también en Settings → WLAN, junto a la red conectada)</td></tr>
+<tr><td><strong>Código de acceso</strong></td><td>En la misma pantalla de <strong>LAN Only Mode</strong>, una vez activado; son 8 caracteres</td></tr>
+<tr><td><strong>Número de serie</strong></td><td>Settings → <strong>Device</strong> (ahí también sale el del AMS lite; el que vale es el de la impresora, 15 caracteres). También está en la etiqueta de la impresora</td></tr>
+</table></div>
+<p><span class="falta">[imagen no encontrada: ./images/a1-solo-lan-difuminado.png]</span></p>
+<p><span class="falta">[imagen no encontrada: ./images/a1-numero-serie-difuminado.png]</span></p>
+<p>En una P1S los datos están en la pantalla WLAN:</p>
+<p><span class="falta">[imagen no encontrada: ./images/p1s-wlan-difuminado.png]</span></p>
+<p>El código de acceso cambia cada vez que apagamos y encendemos el modo LAN; si lo reactivamos, habrá que actualizarlo en Bambuddy. Si sale todo ceros, apagamos y encendemos el modo LAN para regenerarlo.</p>
+<p>Aviso: con LAN y modo desarrollador la impresora se desconecta de la nube de Bambu y Bambu Handy deja de verla. Es reversible apagando el modo LAN.</p>
+<h3>2. Instalar Docker</h3>
+<p>Bambuddy se instala con Docker. Si el equipo no lo tiene:</p>
+<h4>En Linux Mint o Ubuntu</h4>
+<p>Mint se basa en Ubuntu, así que se usa el repositorio oficial de Docker para Ubuntu; el detalle que importa es usar el nombre de la versión de Ubuntu en la que se basa Mint (<code>UBUNTU_CODENAME</code> en <code>/etc/os-release</code>), no el de Mint. Docker avisa de que las derivadas como Mint no tienen soporte oficial, aunque funciona.</p>
+<pre><code>for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt remove -y $pkg; done
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release &amp;&amp; echo $UBUNTU_CODENAME) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo docker run --rm hello-world
+sudo usermod -aG docker $USER   # y cerrar/abrir sesión</code></pre>
+<h4>En Raspberry Pi 5</h4>
+<p>La Pi es un sitio estupendo para esto: poco consumo y siempre encendida. Requisito: Raspberry Pi OS <strong>de 64 bits</strong> (<code>uname -m</code> debe decir <code>aarch64</code>; si dice <code>armv7l</code> es de 32 bits y la imagen arm64 no funcionará). Como Raspberry Pi OS se basa en Debian, el repositorio es el de Debian:</p>
+<pre><code>for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt remove -y $pkg; done
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo docker run --rm hello-world
+sudo usermod -aG docker $USER   # y cerrar/abrir sesión</code></pre>
+<p>Notas para la Pi: a poder ser, cable Ethernet e IP fija o reserva DHCP en el router, para que la dirección no cambie; y los datos de Bambuddy quedan en un volumen Docker en la tarjeta, así que para un servicio 24/7 un SSD alarga la vida frente a la microSD.</p>
+<p>Ojo en ambos casos: pertenecer al grupo <code>docker</code> equivale en la práctica a tener privilegios de root en la máquina; en un equipo personal es lo habitual, pero conviene saberlo.</p>
+<h3>3. Instalar Bambuddy</h3>
+<pre><code>mkdir -p ~/bambuddy &amp;&amp; cd ~/bambuddy
+curl -O https://raw.githubusercontent.com/maziggy/bambuddy/main/docker-compose.yml
+docker compose up -d
+docker compose logs -f   # Ctrl+C para salir del log; el contenedor sigue</code></pre>
+<p>El compose oficial usa <code>network_mode: host</code> —necesario para descubrir la impresora y ver la cámara— y guarda los datos en un volumen <code>bambuddy_data</code>. Si el puerto 8000 estuviera ocupado, arrancamos con otro: <code>PORT=8080 docker compose up -d</code>.</p>
+<h3>4. Añadir la impresora y usarlo desde el móvil</h3>
+<ol>
+<li>Abrimos <code><a href="http://localhost:8000</code>" target="_blank" rel="noopener">http://localhost:8000<code></a> en el equipo, o </code><a href="http://&lt;IP-del-equipo&gt;:8000<code>" target="_blank" rel="noopener">http://&lt;IP-del-equipo&gt;:8000</code></a> desde otro.
+</li>
+<li>Añadimos la impresora con su <strong>IP, código de acceso y número de serie</strong>; con red host también puede descubrirla escaneando la subred.
+</li>
+<li>Comprobamos estado, temperaturas y cámara.
+</li>
+<li>Desde el móvil, misma Wi-Fi, abrimos esa dirección y la añadimos a la pantalla de inicio como PWA.
+</li></ol>
+<p>Prueba de aceptación: ver estado y cámara en el móvil, pausar y reanudar una impresión de prueba, lanzar una pieza pequeña desde Bambuddy y comprobar que tras reiniciar el equipo Bambuddy vuelve solo (<code>restart: unless-stopped</code>).</p>
+<h3>Probado con una A1</h3>
+<p>Este tutorial está probado en diciembre de 2026 con una Bambu Lab A1 con AMS lite y Bambuddy 1.4.1 en un PC con Linux Mint: estado, temperaturas, filamentos del AMS y cámara en directo funcionando en red local, sin nube. Dos observaciones de la prueba:</p>
+<ul>
+<li>El diagnóstico de conexión de Bambuddy avisa de que el puerto RTSPS 322 no responde: es el puerto de cámara de otros modelos; en la A1 la cámara va por el puerto 6000 y la vista en directo funciona igualmente.
+</li>
+<li>La IP de la impresora puede cambiar si el router la asigna por DHCP; conviene reservarla en el router para que Bambuddy no la pierda.
+</li></ul>
+<h3>Si algo falla</h3>
+<ul>
+<li><strong>No descubre la impresora</strong>: añadirla a mano por IP; revisar que no haya aislamiento de clientes en el router ni red de invitados.
+</li>
+<li><strong>Solo lectura o no obedece</strong>: falta el modo desarrollador, o el código de acceso cambió al reactivar los modos.
+</li>
+<li><strong>Sin cámara</strong>: con <code>network_mode: host</code> debería ir; revisar que la IP sea la de la impresora y no un nombre.
+</li>
+<li><strong>Errores raros al imprimir</strong>: sospechar de la microSD de la impresora, que es donde se guardan y leen los trabajos.
+</li></ul>
+<h3>Actualizar y desinstalar</h3>
+<pre><code>cd ~/bambuddy
+docker compose pull &amp;&amp; docker compose up -d   # actualizar
+docker compose down                           # parar, conservando datos
+docker compose down -v                        # parar y borrar también el volumen</code></pre>
+<h3>Referencias</h3>
+<ul>
+<li>Bambuddy, documentación: <a href="https://wiki.bambuddy.cool/getting-started/" target="_blank" rel="noopener">https://wiki.bambuddy.cool/getting-started/</a> y <a href="https://wiki.bambuddy.cool/getting-started/docker/" target="_blank" rel="noopener">https://wiki.bambuddy.cool/getting-started/docker/</a>
+</li>
+<li>Wiki de Bambu Lab, modo LAN: <a href="https://wiki.bambulab.com/es/knowledge-sharing/enable-lan-mode" target="_blank" rel="noopener">https://wiki.bambulab.com/es/knowledge-sharing/enable-lan-mode</a>
+</li>
+<li>Protocolo local documentado por la comunidad (OpenBambuAPI): <a href="https://wiki.openbambu.org/reference/lan-protocols" target="_blank" rel="noopener">https://wiki.openbambu.org/reference/lan-protocols</a>
+</li>
+<li>Docker, instalación en Ubuntu y Debian: <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener">https://docs.docker.com/engine/install/ubuntu/</a> y <a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener">https://docs.docker.com/engine/install/debian/</a>
+</li></ul></section>
 <section class="capitulo" id="cap-7-10-firmware"><h3>Firmware de la impresora <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/7.10.firmware.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>El firmware es el software que tiene instalada la placa electrónica de la impresora y que controla todos los componentes. Una impresora sin firmware o con uno erróneo no funcionaría en absoluto.</p>
 <p>La naturaleza opensource de muchas de las impresoras permite que los usuarios vayan publicando versiones actualizadas de estos firmware. También a veces los fabricantes las publican, sobre todo para corregir errores..</p>
 <p>Por ello a veces tenemos que actualizarlo, para conseguir mejoras o corrección de errores.</p>
@@ -5496,7 +5614,7 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.5.6 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.8 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let avisoInstalar = null;
