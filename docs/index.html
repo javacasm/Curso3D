@@ -56,7 +56,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Abrir índice">☰</button>
 <span class="titulo">🧵 Curso de impresión 3D</span>
-<span class="version">v0.5.5</span>
+<span class="version">v0.5.6</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="instalar" aria-label="Instalar la aplicación" hidden>📲</button>
@@ -490,12 +490,7 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/FDMvsDLP2.png" alt="Diferencia de resolución y calidad entre tecnología FDM vs DLP" loading="lazy"></p>
 <p>Otro efecto a tener en cuenta es que en una impresora FDM la resolución en los ejes X e Y es el tamaño del agujero de la boquilla, unos 0.4mm bastante más baja que en el eje Z, donde podemos llegar a 0.05mm. En las impresoras DLP la resolución es muy similiar en lo 3 ejes y del orden de los 0.01mm en las 3 direcciones. Así los detalles serán mejores  en todas las direcciones.</p>
 <p>Viendo este resultado nos preguntamos ¿por qué no utilizamos impresoras de tecnología DLP?  aquí hace hoy la principal diferencia el coste del material el filamento nos cuesta aproximadamente unos 20 € por kilo mientras que la resina puede llegar a costarnos más de 100€.  En aquellos mercados en los que se puede vender objetos impresos a un alto precio cada vez se utiliza más obviamente la tecnología DLP.</p></section>
-<section class="capitulo" id="cap-0-4-comprarimpresora3d"><h3>Comprar una impresora <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/0.4.ComprarImpresora3d.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><blockquote><strong>Cómo leer este capítulo (actualizado en diciembre de 2026):</strong> el</blockquote>
-<blockquote>mercado cambia cada año y este capítulo ha crecido por capas. La</blockquote>
-<blockquote>recomendación vigente está en la comparativa de 2025 y en «¿Cuál</blockquote>
-<blockquote>elegir?»; las fichas de Ender 3, Kingroon KP3S, Artillery Genius y</blockquote>
-<blockquote>Prusa MK3S+ se conservan como histórico de cómo era el mercado, con los</blockquote>
-<blockquote>precios de su época. Antes de comprar, contrastar el precio actual.</blockquote>
+<section class="capitulo" id="cap-0-4-comprarimpresora3d"><h3>Comprar una impresora <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/0.4.ComprarImpresora3d.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><blockquote><p><strong>Cómo leer este capítulo (actualizado en diciembre de 2026):</strong> el mercado cambia cada año y este capítulo ha crecido por capas. La recomendación vigente está en la comparativa de 2025 y en «¿Cuál elegir?»; las fichas de Ender 3, Kingroon KP3S, Artillery Genius y Prusa MK3S+ se conservan como histórico de cómo era el mercado, con los precios de su época. Antes de comprar, contrastar el precio actual.</p></blockquote>
 <p>El mundo de las impresoras 3D, como todo lo relacionado con la tecnología, ha cambiado mucho en los últimos tiempos. Desde hace muy poco existen impresoras mucho más autónomas y a un precio bastante reducido, que ya nos permiten imprimir directamente desde el móvil modelos que ya están preparados ser impresos.</p>
 <p>Eso sí, dependemos completamente del fabricante en todos los aspectos.CSon modelos seleccionados, personalizados y adaptados a su propias impresora. Con ello consiguen una mayor calidad y facilidad de uso.</p>
 <p>Por un lado ganamos en facilidad y por otro lado perdemos en posibilidades y versatilidad de uso.</p>
@@ -925,7 +920,9 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <li>Si queremos que se creen estructura de <strong>soporte</strong>
 </li>
 <li>Si necesitamos estructuras para mejorar la <strong>adherencia</strong>
-</li></ol></section>
+</li></ol>
+<p><img src="https://raw.githubusercontent.com/javacasm/curso3D/main/images/CuraLaminadoSoportes.png" alt="Soportes y borde de adherencia en Cura" loading="lazy"></p>
+<p><em>En turquesa, los soportes que sostienen los voladizos y el borde (brim) que mejora la adherencia a la cama, tal como se ven en el laminador Cura.</em></p></section>
 <h2 class="bloque-titulo">2 · Modelos y filamentos</h2>
 <section class="capitulo" id="cap-2-0-0-repositorios"><h3>Repositorios de modelos 3D <a class="fuente" href="https://github.com/javacasm/curso3D/blob/main/2.0.0.Repositorios.md" target="_blank" rel="noopener" title="Ver el Markdown en GitHub">✎</a></h3><p>Vamos a hacer un recorrido sobre diferentes repositorios de modelos desde los que podemos descargar ficheros para imprimir.</p>
 <p><a href="https://drive.google.com/file/d/1_SmJO0vc-zB2pzVtisMQqFWJCwVDWiEn/view?usp=sharing" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CbpULxqERrs/0.jpg" alt="Vídeo: 2.0 Dónde obtener modelos para imprimir: repositorio y tinkercad" loading="lazy"></a></p>
@@ -3432,7 +3429,7 @@ Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target
 <ul>
 <li><strong>El Tubo de Teflón (PTFE):</strong> El camino que guía el filamento.
 </li></ul>
-<blockquote><strong>Dato Clave:</strong> La mayoría de los &quot;atascos&quot; en la K1 no son en la boquilla, sino en el espacio entre los engranajes del extrusor debido al calor excesivo (heat creep).</blockquote>
+<blockquote><p><strong>Dato Clave:</strong> La mayoría de los &quot;atascos&quot; en la K1 no son en la boquilla, sino en el espacio entre los engranajes del extrusor debido al calor excesivo (heat creep).</p></blockquote>
 <hr>
 <h4>2. Identificación del Problema: ¿Dónde está el atasco?</h4>
 <p>Enseñaremos a los alumnos a diagnosticar mediante la observación:</p>
@@ -5499,7 +5496,7 @@ network={
 </main>
 </div>
 <footer>Curso de impresión y diseño 3D · José Antonio Vacas (@javacasm) · CC BY-SA 4.0 ·
-Web v0.5.5 (28/12/2026), generada desde los Markdown del repositorio</footer>
+Web v0.5.6 (28/12/2026), generada desde los Markdown del repositorio</footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let avisoInstalar = null;

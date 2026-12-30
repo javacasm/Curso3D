@@ -11,7 +11,7 @@ los 212 MB de images/ dentro de docs/.
 """
 import html, os, re, unicodedata, urllib.parse, pathlib
 
-VERSION = "0.5.5"
+VERSION = "0.5.6"
 FECHA = "28/12/2026"
 REPO = "https://github.com/javacasm/curso3D"
 RAW = "https://raw.githubusercontent.com/javacasm/curso3D/main/"
@@ -186,7 +186,10 @@ def md_a_html(texto, base_dir):
         if re.match(r"^\s*(-{3,}|\*{3,})\s*$", l):
             out.append("<hr>"); i += 1; continue
         if l.strip().startswith(">"):
-            out.append(f"<blockquote>{inline(l.strip().lstrip('> '), base_dir)}</blockquote>")
+            cita = l.strip().lstrip("> ").strip()
+            while i + 1 < len(lineas) and lineas[i+1].strip().startswith(">"):
+                i += 1; cita += " " + lineas[i].strip().lstrip("> ").strip()
+            out.append(f"<blockquote><p>{inline(cita, base_dir)}</p></blockquote>")
             i += 1; continue
         if l.strip():
             p = l.strip()
