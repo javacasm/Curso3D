@@ -10,7 +10,7 @@
 
 
 
-¿Cuánto cuesta una impresora? [Comprar una impresora](./0.4.ComprarImpresora3d.md)
+¿Cuánto cuesta una impresora? [Comprar una impresora](0.4.ComprarImpresora3d_mio.md)
 
 ¿Cuánto cuesta el filamento? Unos 16-20€ el kilo. Un Among Us de 5cm de alto pesa unos 8g -> Podemos hacer 125 con un rollo -> 13 céntimos cada uno
 
